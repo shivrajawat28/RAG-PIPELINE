@@ -6,6 +6,15 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
+# Virtual environments & secrets
 .venv
-.env 
+.env
+
+# Frontend
+frontend/node_modules/
+
+# OS & generated vector stores
+.DS_Store
+**/.DS_Store
+faiss_store/
+data/vectors_store/

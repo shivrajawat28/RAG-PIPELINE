@@ -1,0 +1,10 @@
+.venv
+.env
+.git
+__pycache__
+*.pyc
+frontend/node_modules
+notebook
+data
+faiss_store
+.DS_Store

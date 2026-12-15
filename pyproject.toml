@@ -5,8 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "chromadb>=1.5.9",
     "faiss-cpu>=1.16.1",
+    "fastapi>=0.168.1",
     "ipykernel>=7.4.0",
     "langchain>=1.6.0",
     "langchain-community>=0.4.2",
@@ -14,9 +16,12 @@ dependencies = [
     "langchain-groq>=1.2.1",
     "langchain-text-splitters>=1.2.0",
     "numpy>=2.5.5",
+    "openpyxl>=3.1.5",
     "pymupdf>=2.2",
     "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
     "scikit-learn>=1.10.0",
     "sentence-transformers>=6.3.0",
 ]

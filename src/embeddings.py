@@ -1,8 +1,7 @@
 from typing import List, Any
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
-import numpy as np 
-from data_loader import load_all_document
+import numpy as np
 import os
 
 class Embedding:
@@ -18,7 +17,7 @@ class Embedding:
             chunk_size = self.chunk_size,
             chunk_overlap = self.chunk_overlap,
             length_function = len,
-            separators = ["\n\n", "\n", "", " "]
+            separators = ["\n\n", "\n", " ", ""]
 
         )
         chunks = splitter.split_documents(documents)
@@ -28,9 +27,12 @@ class Embedding:
     def embed_chunks(self, chunks: List[Any]) -> np.ndarray:
         texts = [chunk.page_content for chunk in chunks]
         print(f"Generating embedding for {len(texts)} chunks.")
-        embeddings = self.model.encode(texts, show_progress_bar = True)
+        embeddings = self.model.encode(texts, show_progress_bar=False)
         print(f"Embedding shape: {embeddings.shape}")
         return embeddings
+
+    def embed_query(self, query: str) -> np.ndarray:
+        return self.model.encode([query], show_progress_bar=False).astype("float32")
 
     
 
