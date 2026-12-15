@@ -3,18 +3,17 @@ import faiss
 import numpy as np
 import pickle
 from typing import List, Any, Optional
-from sentence_transformers import SentenceTransformer
-from .embeddings import Embedding
+from .embeddings import Embedding, load_embedding_model
 
 class FaissVectorStore:
-    def __init__(self, persis_dir: Optional[str] = "faiss_store", embedding_model: str = "all-MiniLM-L6-v2", chunk_size: int = 1000, chunk_overlap: int = 200, model: Optional[SentenceTransformer] = None):
+    def __init__(self, persis_dir: Optional[str] = "faiss_store", embedding_model: str = "all-MiniLM-L6-v2", chunk_size: int = 1000, chunk_overlap: int = 200, model: Optional[Any] = None):
         self.persist_dir = persis_dir
         if self.persist_dir:
             os.makedirs(self.persist_dir, exist_ok=True)
         self.index = None
         self.metadata = []
         self.embedding_model = embedding_model
-        self.model = model if model is not None else SentenceTransformer(embedding_model)
+        self.model = model if model is not None else load_embedding_model(embedding_model)
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
         if model is None:
